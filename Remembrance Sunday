@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remembrance Day | Royal British Legion</title>
+    <style>
+        :root {
+            --primary-color: #9e1f22;
+            --secondary-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f0f0;
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            background-color: var(--primary-color);
+            color: white;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .image-container {
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border: 5px solid white;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .animated-poppies {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .poppy-petal {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: var(--primary-color);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+            opacity: 0.95;
+            transform-origin: bottom center;
+        }
+        
+        .poppy-center {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: #000;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            box-shadow: inset 0 0 15px rgba(255,255,255,0.2);
+        }
+        
+        .poppy-highlight {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            top: 40%;
+            left: 45%;
+            z-index: 11;
+        }
+        
+        .text-section {
+            text-align: center;
+            max-width: 800px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .text-section h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .text-section p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #444;
+        }
+        
+        .silence-info {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .silence-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(158, 31, 34, 0.3);
+            margin: 10px;
+            min-width: 200px;
+        }
+        
+        .btn:hover {
+            background-color: #8a1a1d;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(158, 31, 34, 0.4);
+        }
+        
+        .falling-poppy {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .image-container {
+                max-width: 300px;
+                height: 300px;
+            }
+            
+            .poppy-petal {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .poppy-center {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .text-section {
+                padding: 20px;
+            }
+            
+            .text-section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Remembrance Day</h1>
+            <p>11th November - We Will Remember Them</p>
+        </header>
+        
+        <div class="content">
+            <div class="image-container">
+                <div class="animated-poppies" id="animatedPoppies"></div>
+            </div>
+            
+            <div class="text-section">
+                <h2>Honouring the Fallen</h2>
+                <p>Remembrance Day, observed on 11th November each year, commemorates the end of World War I and honours the members of the armed forces who have died in the line of duty.</p>
+                
+                <div class="silence-info">
+                    <h3>Two-Minute Silence</h3>
+                    <p>At 11:00 AM on the 11th day of the 11th month, we observe a two-minute silence to remember those who made the ultimate sacrifice. This moment marks the time when the Armistice came into effect, ending hostilities on the Western Front in 1918.</p>
+                </div>
+                
+                <p>The red poppy is the symbol of Remembrance. Inspired by the poem "In Flanders Fields" by John McCrae, it represents the flowers that grew across the battlefields of Flanders. Wearing a poppy shows respect for those who lost their lives and supports living service personnel, veterans, and their families.</p>
+                
+                <p>This day of remembrance honours all military personnel who have died in wars and conflicts, particularly those from World War I and World War II. It is a time for reflection on the cost of war and a commitment to peace.</p>
+            </div>
+            
+            <div class="cta-section">
+                <button id="rememberBtn" class="btn">We Will Remember Them</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Royal British Legion | A day to honour and remember</p>
+    </footer>
+
+    <script>
+        // Create the animated poppy
+        function createAnimatedPoppy() {
+            const container = document.getElementById('animatedPoppies');
+            const centerX = container.offsetWidth / 2;
+            const centerY = container.offsetHeight / 2;
+            
+            // Create 8 petals arranged in a circle
+            const numPetals = 8;
+            for (let i = 0; i < numPetals; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('poppy-petal');
+                
+                const angle = (i * Math.PI * 2) / numPetals;
+                const radius = 40; // Distance from center
+                
+                // Position petals in a circular pattern
+                const x = centerX + Math.cos(angle) * radius;
+                const y = centerY + Math.sin(angle) * radius;
+                
+                petal.style.left = `${x - 60}px`; // Adjust for petal size
+                petal.style.top = `${y - 60}px`;
+                
+                // Add animation delay for each petal
+                petal.style.animation = `sway ${3 + i * 0.3}s ease-in-out infinite alternate`;
+                petal.style.animationDelay = `${i * 0.2}s`;
+                
+                container.appendChild(petal);
+            }
+            
+            // Create center of the poppy
+            const center = document.createElement('div');
+            center.classList.add('poppy-center');
+            container.appendChild(center);
+            
+            // Create highlight on the center
+            const highlight = document.createElement('div');
+            highlight.classList.add('poppy-highlight');
+            container.appendChild(highlight);
+            
+            // Add CSS animation for swaying effect
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes sway {
+                    0% { transform: rotate(-15deg) scale(0.95); }
+                    50% { transform: rotate(15deg) scale(1.05); }
+                    100% { transform: rotate(-15deg) scale(0.95); }
+                }
+                
+                .poppy-petal {
+                    animation: sway 3s ease-in-out infinite alternate;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Create falling poppies when button is clicked
+        const rememberBtn = document.getElementById('rememberBtn');
+        
+        rememberBtn.addEventListener('click', function() {
+            // Create multiple falling poppies
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    createFallingPoppy();
+                }, i * 60);
+            }
+            
+            // Visual feedback
+            this.textContent = 'We Will Remember Them';
+            this.style.backgroundColor = '#8a1a1d';
+            
+            setTimeout(() => {
+                this.style.backgroundColor = '#9e1f22';
+            }, 200);
+        });
+        
+        function createFallingPoppy() {
+            const poppy = document.createElement('div');
+            poppy.classList.add('falling-poppy');
+            
+            // Create SVG for falling poppy
+            poppy.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="30" height="30">
+                    <path d="M50,10 C60,30 90,35 75,55 C90,75 60,80 50,100 C40,80 10,75 25,55 C10,35 40,30 50,10 Z" fill="#9e1f22"/>
+                    <circle cx="50" cy="50" r="15" fill="#000"/>
+                </svg>
+            `;
+            
+            // Random starting position across the top of the screen
+            const startX = Math.random() * window.innerWidth;
+            const startY = -50;
+            
+            poppy.style.left = `${startX}px`;
+            poppy.style.top = `${startY}px`;
+            
+            document.body.appendChild(poppy);
+            
+            // Animate the poppy falling with gentle sway
+            const duration = 4000 + Math.random() * 5000;
+            const endX = startX + (Math.random() - 0.5) * 250;
+            const rotations = (Math.random() - 0.5) * 720;
+            const swayAmplitude = 30 + Math.random() * 30;
+            
+            poppy.style.transition = `all ${duration}ms cubic-bezier(0.2, 0.8, 0.7, 1)`;
+            poppy.style.opacity = '1';
+            
+            // Create a more natural falling path with sway
+            const keyframes = `
+                @keyframes fall${Date.now()} {
+                    0% { transform: translate(0, 0) rotate(0deg); }
+                    25% { transform: translate(${swayAmplitude}px, ${window.innerHeight * 0.25}px) rotate(${rotations * 0.25}deg); }
+                    50% { transform: translate(-${swayAmplitude * 0.8}px, ${window.innerHeight * 0.5}px) rotate(${rotations * 0.5}deg); }
+                    75% { transform: translate(${swayAmplitude * 0.6}px, ${window.innerHeight * 0.75}px) rotate(${rotations * 0.75}deg); }
+                    100% { transform: translate(${endX - startX}px, ${window.innerHeight + 100}px) rotate(${rotations}deg); }
+                }
+            `;
+            
+            const style = document.createElement('style');
+            style.textContent = keyframes;
+            document.head.appendChild(style);
+            
+            poppy.style.animation = `fall${Date.now()} ${duration}ms forwards`;
+            
+            // Remove poppy after animation completes
+            setTimeout(() => {
+                if (poppy.parentNode) {
+                    poppy.remove();
+                }
+                // Clean up the style element after a short delay
+                setTimeout(() => {
+                    const styles = document.head.querySelectorAll('style');
+                    styles[styles.length - 1].remove();
+                }, 1000);
+            }, duration);
+        }
+        
+        // Initialize the animated poppy when page loads
+        window.addEventListener('load', createAnimatedPoppy);
+        
+        // Recreate the poppy if window is resized
+        window.addEventListener('resize', function() {
+            const container = document.getElementById('animatedPoppies');
+            container.innerHTML = '';
+            createAnimatedPoppy();
+        });
+    </script>
+</body>
+</html>
+
